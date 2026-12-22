@@ -1,0 +1,130 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: light;
+    --black: #111111;
+    --dark-gray: #2f2f2f;
+    --gray: #8a8a8a;
+    --light-gray: #e7e7e7;
+    --off-white: #f7f7f7;
+    --white: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+        var(--off-white);
+    background-size: 28px 28px;
+    color: var(--black);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+#form {
+    width: min(100%, 420px);
+    padding: 38px;
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(17, 17, 17, 0.12);
+}
+
+#form h1 {
+    margin: 0 0 26px;
+    color: var(--black);
+    font-size: clamp(1.65rem, 5vw, 2.15rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+#form h1::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 14px;
+    background: var(--black);
+    border-radius: 999px;
+}
+
+#message {
+    min-height: 24px;
+    margin: -8px 0 14px;
+    color: var(--dark-gray);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+#form input {
+    width: 100%;
+    height: 52px;
+    margin: 0 0 14px;
+    padding: 0 16px;
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    color: var(--black);
+    font: inherit;
+    outline: none;
+    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+#form input::placeholder {
+    color: var(--gray);
+}
+
+#form input:hover {
+    border-color: #b7b7b7;
+}
+
+#form input:focus {
+    background: var(--white);
+    border-color: var(--black);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.09);
+}
+
+#form button {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    padding: 12px 20px;
+    background: var(--black);
+    border: 1px solid var(--black);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+#form button:hover {
+    background: var(--dark-gray);
+}
+
+#form button:active {
+    transform: translateY(1px);
+}
+
+#form button:focus-visible {
+    outline: 3px solid #b7b7b7;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    #form {
+        padding: 28px 20px;
+    }
+}
